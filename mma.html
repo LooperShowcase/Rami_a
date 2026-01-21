@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Defense Sports</title>
+    <style>
+        :root {
+            --primary: #e01e2f;
+            --primary-hover: #ff2e3f;
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --text-light: #ffffff;
+            --text-muted: #a0a0a0;
+            --border: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: white;
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .hero {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) grayscale(0.3);
+            z-index: -1;
+        }
+
+        .hero-content { max-width: 800px; }
+
+        .hero-tag {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        section {
+            padding: 5rem 10%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: 0.3s transform ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover { background: var(--primary-hover); }
+
+        .weight-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: var(--border);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            margin: 0.2rem;
+            color: var(--text-muted);
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: rgba(224, 30, 47, 0.1);
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .glossary-item {
+            margin-bottom: 1.5rem;
+            border-left: 2px solid var(--primary);
+            padding-left: 1rem;
+        }
+
+        .glossary-term {
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            padding: 4rem 10%;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span { color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">VANGUARD<span>COMBAT</span></a>
+        <div class="nav-links">
+            <a href="index.html">Welcome</a>
+            <a href="boxing.html">Boxing</a>
+            <a href="mma.html" class="active">MMA</a>
+            <a href="jujutsu.html">Jiu-Jitsu</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2000');"></div>
+        <div class="hero-content">
+            <span class="hero-tag">Mixed Martial Arts</span>
+            <h1>Universal Combat</h1>
+            <p>MMA is the ultimate evolution of human competition. It bridges the gap between striking and grappling, ensuring you are prepared for every possible range of an encounter.</p>
+        </div>
+    </header>
+
+    <!-- Core Philosophy -->
+    <section>
+        <div class="grid">
+            <div class="card">
+                <h3>The Clinch</h3>
+                <p>Master the "in-between" range where you can control an opponent's posture and balance using underhooks, knees, and trips. Essential for controlling the pace of the fight.</p>
+            </div>
+            <div class="card">
+                <h3>Takedown Defense</h3>
+                <p>Learn to stay on your feet and avoid being taken to the ground against your will using sprawls, technical framing, and cage-work recovery.</p>
+            </div>
+            <div class="card">
+                <h3>Full Integration</h3>
+                <p>Seamlessly transition between kicks, punches, knees, and wrestling techniques in a fluid system where every move sets up the next.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Levels and Curriculum -->
+    <section style="background: var(--bg-card);">
+        <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 3rem; text-transform: uppercase;">Curriculum Levels</h2>
+        <div class="grid">
+            <div style="border: 1px solid var(--border); padding: 2rem; border-radius: 12px;">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">LEVEL 1: FOUNDATIONS</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Focus on the "Big Three" transitions: Striking to Wrestling, Wrestling to Grappling, and the Ground-and-Pound fundamental posture. 12-week introductory cycle.</p>
+            </div>
+            <div style="border: 1px solid var(--border); padding: 2rem; border-radius: 12px;">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">LEVEL 2: INTERMEDIATE</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Integration of cage-work (wall-walking), advanced clinch entries, and defensive submission chains. Requires Level 1 proficiency.</p>
+            </div>
+            <div style="border: 1px solid var(--border); padding: 2rem; border-radius: 12px;">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">LEVEL 3: COMPETITION</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">High-intensity drilling, specific scenario sparring, and fight-camp conditioning. Open to active competitors and invited advanced students.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- History & Evolution -->
+    <section style="background: #0f0f0f;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2rem;">FROM PANKRATION TO THE CAGE</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">The roots of Mixed Martial Arts trace back to Ancient Greece's <strong>Pankration</strong>, a brutal Olympic sport combining boxing and wrestling. Modern MMA evolved from the "Vale Tudo" (Anything Goes) events in Brazil during the 20th century, popularized by the Gracie family.</p>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">In 1993, the first UFC event changed the landscape of combat sports forever, proving that a fighter must be proficient in all disciplines to survive. Today, it is the fastest-growing sport in the world, governed by the Unified Rules of MMA to ensure athlete safety while maintaining competitive integrity.</p>
+        </div>
+    </section>
+
+    <!-- Four Pillars -->
+    <section>
+        <h2 style="text-align: center; margin-bottom: 3.5rem; text-transform: uppercase; letter-spacing: 2px;">The Four Pillars of MMA</h2>
+        <div class="grid">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🥊</div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">STRIKING</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Muay Thai, Boxing, and Kickboxing. Using eight limbs to damage and find the knockout.</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🤼</div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">WRESTLING</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Freestyle and Greco-Roman. The "driver's seat" that decides where the fight takes place.</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🥋</div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">GRAPPLING</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Brazilian Jiu-Jitsu and Sambo. Submission mastery and technical survival on the ground.</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🔋</div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">CONDITIONING</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Explosiveness and gas-tank management. Being the better athlete when the technique is equal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section style="background: var(--bg-dark);">
+        <h2 style="text-align: center; margin-bottom: 3rem; text-transform: uppercase;">Class Schedule</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                        <th>Saturday</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>07:00 AM</td>
+                        <td>Conditioning</td>
+                        <td>-</td>
+                        <td>Conditioning</td>
+                        <td>-</td>
+                        <td>Conditioning</td>
+                        <td>Open Mat</td>
+                    </tr>
+                    <tr>
+                        <td>05:00 PM</td>
+                        <td>MMA (Lvl 1)</td>
+                        <td>Grappling</td>
+                        <td>MMA (Lvl 1)</td>
+                        <td>Grappling</td>
+                        <td>Striking</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>06:30 PM</td>
+                        <td>MMA (Lvl 2)</td>
+                        <td>Wrestling</td>
+                        <td>MMA (Lvl 2)</td>
+                        <td>Wrestling</td>
+                        <td>Live Sparring</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Training Images Section -->
+    <section style="padding-top: 0;">
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            <div style="position: relative; overflow: hidden; border-radius: 20px; height: 350px;">
+                <img src="https://images.unsplash.com/photo-1590556409324-aa1d726e5c3c?q=80&w=1000" alt="Heavy Bag Training" style="width: 100%; height: 100%; object-fit: cover;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.9));">
+                    <h4 style="margin: 0;">Striking Fundamentals</h4>
+                </div>
+            </div>
+            <div style="position: relative; overflow: hidden; border-radius: 20px; height: 350px;">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000" alt="Grappling" style="width: 100%; height: 100%; object-fit: cover;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.9));">
+                    <h4 style="margin: 0;">Wrestling Mastery</h4>
+                </div>
+            </div>
+            <div style="position: relative; overflow: hidden; border-radius: 20px; height: 350px;">
+                <img src="https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?q=80&w=1000" alt="MMA Sparring" style="width: 100%; height: 100%; object-fit: cover;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.9));">
+                    <h4 style="margin: 0;">Applied Sparring</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weight Classes & Equipment -->
+    <section style="background: var(--bg-card); border-top: 1px solid var(--border);">
+        <div class="grid">
+            <div>
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">OFFICIAL WEIGHT CLASSES</h3>
+                <div style="margin-bottom: 2rem;">
+                    <span class="weight-badge">Flyweight: 125 lbs</span>
+                    <span class="weight-badge">Bantamweight: 135 lbs</span>
+                    <span class="weight-badge">Featherweight: 145 lbs</span>
+                    <span class="weight-badge">Lightweight: 155 lbs</span>
+                    <span class="weight-badge">Welterweight: 170 lbs</span>
+                    <span class="weight-badge">Middleweight: 185 lbs</span>
+                    <span class="weight-badge">Light Heavyweight: 205 lbs</span>
+                    <span class="weight-badge">Heavyweight: 265 lbs</span>
+                </div>
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">ESSENTIAL GEAR</h3>
+                <ul style="list-style: none; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.5rem;">✔️ 4oz or 7oz MMA Gloves</li>
+                    <li style="margin-bottom: 0.5rem;">✔️ Mouthguard (Mandatory)</li>
+                    <li style="margin-bottom: 0.5rem;">✔️ Shin Guards (for sparring)</li>
+                    <li style="margin-bottom: 0.5rem;">✔️ Rash Guard & Hybrid Shorts</li>
+                </ul>
+            </div>
+            <div style="background: var(--bg-dark); padding: 2.5rem; border-radius: 20px; border: 1px solid var(--border);">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">PROHIBITED ACTS</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">To ensure fighter safety, the following are strictly classified as fouls:</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.85rem; color: var(--text-muted);">
+                    <div>• Head Butting</div>
+                    <div>• Eye Gouging</div>
+                    <div>• Fish Hooking</div>
+                    <div>• Groin Strikes</div>
+                    <div>• Small Joint Manipulation</div>
+                    <div>• Strikes to the Spine</div>
+                    <div>• Throat Strikes</div>
+                    <div>• Back of Head Strikes</div>
+                </div>
+                <p style="margin-top: 1.5rem; font-size: 0.8rem; font-style: italic;">*Fouls may result in point deduction or DQ by the referee.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Glossary -->
+    <section>
+        <h2 style="text-align: center; margin-bottom: 3rem; text-transform: uppercase;">Technical Glossary</h2>
+        <div class="grid">
+            <div>
+                <div class="glossary-item">
+                    <span class="glossary-term">The Sprawl</span>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">A defensive wrestling maneuver where a fighter throws their legs back and hips down to prevent a takedown.</p>
+                </div>
+                <div class="glossary-item">
+                    <span class="glossary-term">Ground and Pound</span>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">The tactic of taking an opponent to the ground and utilizing strikes from a dominant top position.</p>
+                </div>
+            </div>
+            <div>
+                <div class="glossary-item">
+                    <span class="glossary-term">Wall Walking</span>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Using the cage or fence to assist in moving from a seated or grounded position back to a standing position.</p>
+                </div>
+                <div class="glossary-item">
+                    <span class="glossary-term">Thai Plumb</span>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">A double collar tie clinch used to control the opponent's head and deliver knee strikes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section style="display: flex; align-items: center; gap: 4rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 2rem;">PREPARED FOR ANYTHING</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">MMA training forces you to address your weaknesses. Most fighters have a "home" discipline, but the MMA practitioner is a specialist in all ranges, leaving no gaps in their defense.</p>
+            <a href="#" class="btn">Join a Class Today</a>
+        </div>
+        <div style="flex: 1; min-width: 300px;">
+            <div style="padding: 2.5rem; border: 1px solid var(--primary); border-radius: 20px; background: rgba(224, 30, 47, 0.05);">
+                <h3 style="margin-bottom: 1rem;">MATCH DURATION</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>Non-Title:</strong> 3 Rounds x 5 Minutes</p>
+                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>Championship:</strong> 5 Rounds x 5 Minutes</p>
+                <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem;">1 minute rest between all rounds. Scoring is based on the 10-Point Must System.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo">VANGUARD<span>COMBAT</span></span>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">© 2024 Vanguard Combat Academy. Trained for the Cage, Ready for Life.</p>
+    </footer>
+</body>
+</html>
